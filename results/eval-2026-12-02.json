@@ -1,0 +1,397 @@
+{
+  "base": "https://sourcecheck.abdullahmalik.work",
+  "at": "2026-12-02T16:46:09.673Z",
+  "agree": 12,
+  "total": 12,
+  "rows": [
+    {
+      "id": "A",
+      "manual": "ok",
+      "claim": "An analysis of 3,449 active AI Engineer postings (May 2026) found Python in 71% and LLMs in 66%.",
+      "url": "https://dev.to/gnana_6392e836fd500a957dc/ai-engineer-skills-companies-want-in-2026-3449-posting-analysis-5f9l",
+      "verdict": "supported",
+      "agrees": true,
+      "headline": "The source says this.",
+      "numbers": [
+        {
+          "raw": "3,449",
+          "match": "exact",
+          "found": "3,449"
+        },
+        {
+          "raw": "2026",
+          "match": "exact",
+          "found": "2026"
+        },
+        {
+          "raw": "71%",
+          "match": "exact",
+          "found": "71%"
+        },
+        {
+          "raw": "66%",
+          "match": "exact",
+          "found": "66%"
+        }
+      ],
+      "mismatches": [],
+      "credited": null,
+      "original": null,
+      "quote": "The variance lives in which model provider, which vector store, and which orchestration framework, not in what the work is. To put numbers on it, we looked at every active AI Engineer posting on the I",
+      "ms": 5126
+    },
+    {
+      "id": "B",
+      "manual": "fail",
+      "claim": "Lightcast data in Stanford's 2026 AI Index shows the agentic AI skill cluster grew more than 280% from 2024 to 2025, to about 90,000 US postings.",
+      "url": "https://www.scaler.com/topics/agentic-ai-skill/",
+      "verdict": "secondhand",
+      "agrees": true,
+      "headline": "The page repeats it, but credits Lightcast data in Stanford's 2026 AI Index and gives no link to check.",
+      "numbers": [
+        {
+          "raw": "2026",
+          "match": "exact",
+          "found": "2026"
+        },
+        {
+          "raw": "280%",
+          "match": "exact",
+          "found": "280%"
+        },
+        {
+          "raw": "2024",
+          "match": "exact",
+          "found": "2024"
+        },
+        {
+          "raw": "2025",
+          "match": "exact",
+          "found": "2025"
+        },
+        {
+          "raw": "90,000",
+          "match": "exact",
+          "found": "90,000"
+        }
+      ],
+      "mismatches": [],
+      "credited": "Lightcast data in Stanford's 2026 AI Index",
+      "original": null,
+      "quote": "The ten skills are Python and API engineering, LLM and context engineering, agent architecture, tool use with MCP, RAG and memory, agent frameworks such as LangGraph and CrewAI, multi-agent orchestrat",
+      "ms": 3791
+    },
+    {
+      "id": "C",
+      "manual": "fail",
+      "claim": "Lightcast data reported by Fortune shows forward-deployed engineer postings up more than 1,000% (Jan–Aug 2026, year on year), while tech postings overall rose 13%. Indeed data put the average base salary at about $172k.",
+      "url": "https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/",
+      "verdict": "partly",
+      "agrees": true,
+      "headline": "Only part of this is on the page.",
+      "numbers": [
+        {
+          "raw": "1,000%",
+          "match": "exact",
+          "found": "1000%"
+        },
+        {
+          "raw": "2026",
+          "match": "exact",
+          "found": "2026"
+        },
+        {
+          "raw": "13%",
+          "match": "exact",
+          "found": "13%"
+        },
+        {
+          "raw": "$172k",
+          "match": "missing"
+        }
+      ],
+      "mismatches": [
+        "page says $188k, not $172k",
+        "salary figure from Lightcast, not Indeed"
+      ],
+      "credited": "Lightcast",
+      "original": null,
+      "quote": "One of tech’s fastest growing jobs is sending workers directly to customers to configure AI tools, integrate software, and solve complex business problems. Job postings for “forward-deployed” engineer",
+      "ms": 4810
+    },
+    {
+      "id": "D",
+      "manual": "unread",
+      "claim": "Upwork In-Demand Skills 2026: demand for skills that explicitly mention AI grew 109% year on year vs 23% for other skills.",
+      "url": "https://upwork.com/research/in-demand-skills-2026",
+      "verdict": "unreachable",
+      "agrees": true,
+      "headline": "Couldn't read the source.",
+      "numbers": [],
+      "mismatches": [],
+      "credited": null,
+      "original": null,
+      "ms": 194
+    },
+    {
+      "id": "E",
+      "manual": "ok",
+      "claim": "Andela's analysis of almost 50,000 postings describes the new 'LLM application engineer' as someone who handles LLM APIs plus harnesses, evals and guardrails.",
+      "url": "https://codersera.com/blog/hire-llm-application-engineer-2026/",
+      "verdict": "supported",
+      "agrees": true,
+      "headline": "The source says this.",
+      "numbers": [
+        {
+          "raw": "50,000",
+          "match": "exact",
+          "found": "50,000"
+        }
+      ],
+      "mismatches": [],
+      "credited": null,
+      "original": null,
+      "quote": "Search articles, topics, and guides Search Quick answer. To hire an LLM engineer who can ship production features, look for the \"LLM application engineer\" skill set that Andela found in its analysis o",
+      "ms": 4563
+    },
+    {
+      "id": "F",
+      "manual": "fail",
+      "claim": "A PwC 2026 survey found 79% of organisations running agents in production can't trace agent failures systematically.",
+      "url": "https://dev.to/gabrielanhaia/the-senior-ai-engineer-interview-question-nobodys-asking-yet-but-should-be-15bd",
+      "verdict": "secondhand",
+      "agrees": true,
+      "headline": "The page credits PwC 2026 AI Agent Survey, but the original couldn't be read.",
+      "numbers": [
+        {
+          "raw": "2026",
+          "match": "exact",
+          "found": "2026"
+        },
+        {
+          "raw": "79%",
+          "match": "exact",
+          "found": "79%"
+        }
+      ],
+      "mismatches": [],
+      "credited": "PwC 2026 AI Agent Survey",
+      "original": {
+        "url": "https://www.pwc.com/us/en/tech-effect/ai-analytics/ai-agent-survey.html",
+        "verdict": "unreachable",
+        "mismatches": []
+      },
+      "quote": "Because the answer they give is the one they'd have given for a normal web service, and this is not a normal web service. The PwC 2026 AI Agent Survey found that 79% of organizations running agents in",
+      "ms": 4890
+    },
+    {
+      "id": "G",
+      "manual": "ok",
+      "claim": "Robert Half counted 49,200 US postings for AI, ML and data science roles in 2025, up 163% on 2024.",
+      "url": "https://www.roberthalf.com/us/en/insights/landing-job/the-state-of-us-tech-hiring",
+      "verdict": "supported",
+      "agrees": true,
+      "headline": "The source says this.",
+      "numbers": [
+        {
+          "raw": "49,200",
+          "match": "exact",
+          "found": "49,200"
+        },
+        {
+          "raw": "2025",
+          "match": "exact",
+          "found": "2025"
+        },
+        {
+          "raw": "163%",
+          "match": "exact",
+          "found": "163%"
+        },
+        {
+          "raw": "2024",
+          "match": "exact",
+          "found": "2024"
+        }
+      ],
+      "mismatches": [],
+      "credited": null,
+      "original": null,
+      "quote": "Employers posted nearly 1.1 million technology and IT jobs last year, with roles requiring in-demand AI skills showing the sharpest growth. AI, ML and data science roles totaled 49,200 postings in 202",
+      "ms": 4664
+    },
+    {
+      "id": "A-m",
+      "manual": "fail",
+      "claim": "An analysis of 3,449 active AI Engineer postings (May 2026) found Python in 77% and LLMs in 66%.",
+      "url": "https://dev.to/gnana_6392e836fd500a957dc/ai-engineer-skills-companies-want-in-2026-3449-posting-analysis-5f9l",
+      "verdict": "partly",
+      "agrees": true,
+      "headline": "Only part of this is on the page.",
+      "numbers": [
+        {
+          "raw": "3,449",
+          "match": "exact",
+          "found": "3,449"
+        },
+        {
+          "raw": "2026",
+          "match": "exact",
+          "found": "2026"
+        },
+        {
+          "raw": "77%",
+          "match": "missing"
+        },
+        {
+          "raw": "66%",
+          "match": "exact",
+          "found": "66%"
+        }
+      ],
+      "mismatches": [
+        "page does not mention 77% for Python",
+        "page does not mention 66% for LLMs"
+      ],
+      "credited": null,
+      "original": null,
+      "quote": "The variance lives in which model provider, which vector store, and which orchestration framework, not in what the work is. To put numbers on it, we looked at every active AI Engineer posting on the I",
+      "ms": 4384
+    },
+    {
+      "id": "E-m",
+      "manual": "fail",
+      "claim": "Andela's analysis of almost 15,000 postings describes the new 'LLM application engineer' as someone who handles LLM APIs plus harnesses, evals and guardrails.",
+      "url": "https://codersera.com/blog/hire-llm-application-engineer-2026/",
+      "verdict": "not_supported",
+      "agrees": true,
+      "headline": "The source doesn't say this.",
+      "numbers": [
+        {
+          "raw": "15,000",
+          "match": "missing"
+        }
+      ],
+      "mismatches": [
+        "page says nearly 50,000 postings, not almost 15,000"
+      ],
+      "credited": "Andela",
+      "original": null,
+      "ms": 10100
+    },
+    {
+      "id": "G-m1",
+      "manual": "fail",
+      "claim": "Robert Half counted 49,200 US postings for AI, ML and data science roles in 2025, up 136% on 2024.",
+      "url": "https://www.roberthalf.com/us/en/insights/landing-job/the-state-of-us-tech-hiring",
+      "verdict": "partly",
+      "agrees": true,
+      "headline": "Only part of this is on the page.",
+      "numbers": [
+        {
+          "raw": "49,200",
+          "match": "exact",
+          "found": "49,200"
+        },
+        {
+          "raw": "2025",
+          "match": "exact",
+          "found": "2025"
+        },
+        {
+          "raw": "136%",
+          "match": "missing"
+        },
+        {
+          "raw": "2024",
+          "match": "exact",
+          "found": "2024"
+        }
+      ],
+      "mismatches": [
+        "page says 163% increase, not 136%"
+      ],
+      "credited": null,
+      "original": null,
+      "quote": "Employers posted nearly 1.1 million technology and IT jobs last year, with roles requiring in-demand AI skills showing the sharpest growth. AI, ML and data science roles totaled 49,200 postings in 202",
+      "ms": 6381
+    },
+    {
+      "id": "G-m2",
+      "manual": "fail",
+      "claim": "Robert Half counted 49,200 US postings for AI, ML and data science roles in 2024, up 163% on 2023.",
+      "url": "https://www.roberthalf.com/us/en/insights/landing-job/the-state-of-us-tech-hiring",
+      "verdict": "partly",
+      "agrees": true,
+      "headline": "Only part of this is on the page.",
+      "numbers": [
+        {
+          "raw": "49,200",
+          "match": "exact",
+          "found": "49,200"
+        },
+        {
+          "raw": "2024",
+          "match": "exact",
+          "found": "2024"
+        },
+        {
+          "raw": "163%",
+          "match": "exact",
+          "found": "163%"
+        },
+        {
+          "raw": "2023",
+          "match": "close",
+          "found": "2026"
+        }
+      ],
+      "mismatches": [
+        "page says 2025, not 2024",
+        "page says up from 2024, not 2023"
+      ],
+      "credited": null,
+      "original": null,
+      "quote": "Employers posted nearly 1.1 million technology and IT jobs last year, with roles requiring in-demand AI skills showing the sharpest growth. AI, ML and data science roles totaled 49,200 postings in 202",
+      "ms": 3892
+    },
+    {
+      "id": "G-m3",
+      "manual": "fail",
+      "claim": "LinkedIn counted 49,200 US postings for AI, ML and data science roles in 2025, up 163% on 2024.",
+      "url": "https://www.roberthalf.com/us/en/insights/landing-job/the-state-of-us-tech-hiring",
+      "verdict": "partly",
+      "agrees": true,
+      "headline": "Only part of this is on the page.",
+      "numbers": [
+        {
+          "raw": "49,200",
+          "match": "exact",
+          "found": "49,200"
+        },
+        {
+          "raw": "2025",
+          "match": "exact",
+          "found": "2025"
+        },
+        {
+          "raw": "163%",
+          "match": "exact",
+          "found": "163%"
+        },
+        {
+          "raw": "2024",
+          "match": "exact",
+          "found": "2024"
+        }
+      ],
+      "mismatches": [
+        "page says Robert Half, not LinkedIn"
+      ],
+      "credited": "Robert Half",
+      "original": null,
+      "quote": "Employers posted nearly 1.1 million technology and IT jobs last year, with roles requiring in-demand AI skills showing the sharpest growth. AI, ML and data science roles totaled 49,200 postings in 202",
+      "ms": 3373
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source Check: does the source your AI cited actually say that?</title>
+<meta name="description" content="Paste a claim and the link an AI cited for it. Source Check opens the page, checks every number in code, quotes the exact sentence and follows the page's own source. By Abdullah Malik.">
+<meta property="og:title" content="Source Check">
+<meta property="og:description" content="Your AI gave you a statistic and a source. Does the source actually say it?">
+<meta property="og:image" content="https://sourcecheck.abdullahmalik.work/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315171B'/><path d='M8 17l5 5 11-12' stroke='%23E63A0E' stroke-width='4' fill='none'/></svg>">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><span class="sq"></span>source-check</a>
+    <nav>
+      <button class="navbtn" id="helpBtn" type="button">how to use</button>
+      <a href="#how">how it works</a>
+      <a href="#tested">tested on</a>
+      <a href="https://github.com/MalikAbdullahhh/source-check" target="_blank" rel="noopener">source</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">AI RESEARCH, CHECKED</p>
+    <h1>Your AI gave you a statistic and a source.<br><span class="o">Does the source actually say it?</span></h1>
+    <p class="lede">Paste the claim and the link. Source Check opens the page, checks every number in code, shows you the exact sentence (one click opens the page right there), and if the page got the figure from someone else, it follows that link too.</p>
+  </section>
+
+  <section class="grid">
+    <form id="form" class="card ask">
+      <label for="claim" class="label">1 · THE CLAIM</label>
+      <textarea id="claim" rows="4" maxlength="600" required placeholder="e.g. Robert Half counted 49,200 US postings for AI, ML and data science roles in 2025, up 163% on 2024."></textarea>
+      <label for="url" class="label" style="margin-top:16px">2 · THE LINK IT CITED</label>
+      <input id="url" type="url" required placeholder="https://…" inputmode="url">
+      <div class="row-btns">
+        <button id="go" class="btn" type="submit">Check the source</button>
+        <span class="muted small" id="hint">Takes 3–15 seconds.</span>
+      </div>
+      <div class="examples">
+        <div class="label" style="margin:18px 0 8px">OR TRY ONE OF MY REAL ONES</div>
+        <div id="chips" class="chips"></div>
+      </div>
+    </form>
+
+    <section id="out" class="card result empty-state" aria-live="polite">
+      <div class="placeholder">
+        <p class="note">the verdict shows up here</p>
+        <ul class="legend">
+          <li><span class="pill v-supported">supported</span> the page says it</li>
+          <li><span class="pill v-partly">partly</span> some of it is there, some isn't</li>
+          <li><span class="pill v-not_supported">not supported</span> the page doesn't say it</li>
+          <li><span class="pill v-secondhand">secondhand</span> the page repeats someone else and doesn't link them</li>
+          <li><span class="pill v-unreachable">couldn't read</span> blocked, paywalled or not found</li>
+        </ul>
+      </div>
+    </section>
+  </section>
+
+  <section class="tested" id="tested">
+    <p class="kicker">WHY I BUILT IT · TESTED ON REAL CLAIMS</p>
+    <h2>An AI-written plan gave me 7 statistics with sources. I checked them by hand. Then I made this check them too.</h2>
+    <p class="lede small-lede">The 7 came from a real document I was handed on 2 Dec 2026. I used them while building, so I also tested 5 versions I never tuned on: true claims with one number, year or source changed. All 5 should fail.</p>
+    <div class="table-wrap"><table class="eval" id="evalTable"><thead><tr><th></th><th>Claim (shortened)</th><th>Cited page</th><th>My manual check</th><th>Source Check</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="evalNote"></p>
+  </section>
+
+  <section class="how" id="how">
+    <p class="kicker">HOW IT WORKS</p>
+    <h2>The model reads and points. Code decides what counts.</h2>
+    <div class="steps-row">
+      <div class="node"><b>1. Fetch</b><span>Public pages and PDFs only, with timeouts and size limits. Blocked or paywalled? It says so instead of guessing.</span></div>
+      <div class="node ink"><b>2. Numbers, in code</b><span>Every number in the claim is looked up on the page. One that isn't there can never be "supported".</span></div>
+      <div class="node"><b>3. Find the passages</b><span>From thousands of words down to the 8 sentences most likely to matter.</span></div>
+      <div class="node"><b>4. The model points</b><span>Llama 3.3 70B picks which numbered passages support the claim. It never writes the quote, so it can't invent one.</span></div>
+      <div class="node mint"><b>5. Follow the trail</b><span>If the page credits someone else ("a PwC survey found…") and links them, it opens that link and checks again.</span></div>
+    </div>
+    <p class="body-p">What it isn't: a truth machine. It checks whether a source <i>says</i> something, not whether it's right. And sites that block automated reading (Upwork did) need a human with a browser.</p>
+  </section>
+
+  <section class="hire">
+    <div>
+      <p class="kicker">WHO BUILT THIS</p>
+      <h3>Abdullah Malik · full-stack &amp; AI engineer, Lahore</h3>
+      <p>I build AI features that people can check: cited answers, evals, and guard rails written in code. Need research, support or document AI that doesn't make things up?</p>
+    </div>
+    <div class="hire-links">
+      <a class="btn" href="https://abdullahmalik.work/contact" target="_blank" rel="noopener">Get in touch</a>
+      <a class="btn ghostbtn" href="https://abdullahmalik.work" target="_blank" rel="noopener">Portfolio · abdullahmalik.work</a>
+      <a class="btn ghostbtn" href="https://www.linkedin.com/in/abdullahmalik7" target="_blank" rel="noopener">LinkedIn · in/abdullahmalik7</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>Built by <a href="https://abdullahmalik.work" target="_blank" rel="noopener">Abdullah Malik</a> · Cloudflare Workers + Workers AI + D1 · <span id="count"></span></span>
+  <span class="mono"><a href="https://github.com/MalikAbdullahhh/source-check" target="_blank" rel="noopener">source on GitHub</a></span>
+</footer>
+
+<div class="overlay" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" hidden>
+  <div class="modal">
+    <p class="kicker">SOURCE CHECK · BY ABDULLAH MALIK</p>
+    <h2 id="introTitle">Check whether a source really says what your AI claims.</h2>
+    <ol class="steps">
+      <li><div><b>Paste the claim.</b> One statistic or statement, the way the AI wrote it. For example: <i>"X grew 163% in 2025."</i></div></li>
+      <li><div><b>Paste the link the AI cited for it.</b> A normal web page or a PDF. Not a search page or a login page.</div></li>
+      <li><div><b>Read the verdict.</b> You'll see which numbers are on the page, the exact sentence it relies on (click to open the page right at that sentence), and whether the page got the figure from someone else.</div></li>
+    </ol>
+    <p class="why"><b>Why this exists:</b> AI tools cite real pages that don't say what the AI claims, or that repeat someone else's number. On 2 Dec I checked 7 cited statistics by hand: 3 didn't hold up. This does that check in seconds.</p>
+    <p class="fine2">It checks what a source says, not whether it's true. Some sites block automated reading; it'll tell you when that happens. Checked links are logged by hostname only.</p>
+    <div class="modal-cta"><button class="btn" id="introGo" type="button">Start checking</button><button class="btn ghostbtn" id="introTry" type="button">Show me a real example</button></div>
+  </div>
+</div>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>
