@@ -6,10 +6,10 @@ Notes on why Source Check works the way it does, including what broke along the 
 
 The obvious version is "send the page and the claim to an LLM and ask if it's supported". I didn't do that, for two reasons:
 
-1. **Models are bad at noticing one wrong digit.** Ask whether a page with "163%" supports a claim saying "136%" and you'll often get "yes, the page discusses this growth". So numbers are checked in plain code first. Every number in the claim is extracted (with currency, commas, %, k/m/bn handled) and looked up on the page as exact, close (within 2%, same unit), or missing. A missing number caps the verdict at "partly", or "not supported" if every number is missing, whatever the model says.
-2. **A model asked to quote will sometimes write a quote.** So the model never writes the quote. It sees numbered passages and returns the *ids* of the ones that support the claim. The quote shown to the user is copied from the page by code. If the model says "supported" but points at nothing, the verdict drops to "partly".
+1. **The most important check shouldn't depend on a model's reading.** "Is 136% on this page?" has an exact answer, and a page that says 163% is close enough to look right at a glance. So numbers are checked in plain code first. Every number in the claim is extracted (with currency, commas, %, k/m/bn handled) and looked up on the page as exact, close (within 2%, same unit), or missing. A missing number caps the verdict at "partly", or "not supported" if every number is missing, whatever the model says.
+2. **A model asked to quote can write a quote instead of copying one.** So the model never writes the quote. It sees numbered passages and returns the *ids* of the ones that support the claim. The quote shown to the user is copied from the page by code. If the model says "supported" but points at nothing, the verdict drops to "partly".
 
-The model is still needed for everything that isn't a number: is "Andela's analysis" the same thing as "a report by Andela", does the period match, and who does the page credit for the figure.
+The two halves cover each other. In the test set, changing 163% to 136% was caught by the number check; swapping "Robert Half" for "LinkedIn" left every number matching, and only the model caught it ("page says Robert Half, not LinkedIn"). The model is needed for everything that isn't a number: is "Andela's analysis" the same thing as "a report by Andela", does the period match, and who does the page credit for the figure.
 
 ## Passages, not the whole page
 

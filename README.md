@@ -8,7 +8,7 @@ Paste the claim and the link. Source Check opens the page, checks every number i
 
 ## Why I built it
 
-On 2 Dec 2026 I was handed an AI-written plan with 7 statistics, each with a source. I checked them by hand. 3 of the 7 didn't hold up: one page credited a report it never linked, one had the growth figure but not the salary figure, and one was a blog repeating a survey number whose original I couldn't reach. Two of the three "sources" were real, relevant pages that sounded right. That is the hard case: the link isn't fake, it just doesn't say what the AI says it says.
+On 2 Dec 2026 I was handed an AI-written plan with 7 statistics, each with a source. I checked them by hand. 3 of the 7 didn't hold up: one page had every number but credited a report it never linked, one had the growth figure but said $188k where the claim said $172k, and one was a blog repeating a survey number whose original I couldn't reach. Two of the three "sources" were real, relevant pages that sounded right. That is the hard case: the link isn't fake, it just doesn't say what the AI says it says.
 
 ## Results
 
@@ -18,7 +18,7 @@ I ran the same 7 claims through Source Check and compared with my manual verdict
 |---|---|---|---|---|
 | A | dev.to | holds up | supported | ✓ |
 | B | scaler.com | doesn't hold up | secondhand: credits Lightcast / Stanford AI Index, no link | ✓ |
-| C | fortune.com | doesn't hold up | partly: the $172k salary figure isn't on the page | ✓ |
+| C | fortune.com | doesn't hold up | partly: page says $188k, not $172k | ✓ |
 | D | upwork.com | couldn't read (403) | couldn't read | ✓ |
 | E | codersera.com | holds up | supported | ✓ |
 | F | dev.to | doesn't hold up | secondhand: credits PwC, the original returns 403 | ✓ |
