@@ -1,10 +1,23 @@
-# Source Check
+# Source Check: AI citation checker (does the source actually say that?)
 
-**Live: https://sourcecheck.abdullahmalik.work**
+**Live demo:** https://sourcecheck.abdullahmalik.work
+
+An AI citation checker: paste a claim and the link an AI cited for it, and see whether the page actually supports the claim. Built by [Abdullah Malik](https://abdullahmalik.work) at [Fluxwright](https://www.fluxwright.co).
+
+![Source Check: an AI citation checker](public/og.png)
 
 You asked an AI for a statistic and it gave you one, with a link. Does the page at that link actually say it?
 
 Paste the claim and the link. Source Check opens the page, checks every number in the claim against the page **in code**, shows the exact sentence it relies on (one click opens the page scrolled to that sentence), and if the page credits someone else for the figure ("a PwC survey found…"), it follows that link and checks again.
+
+## Features
+
+- Checks whether a cited web page or PDF supports a claim
+- Every number in the claim is matched against the page in code
+- Quotes the exact sentence with a link that opens the page at that sentence
+- Follows the page's own source one hop when it credits someone else
+- Verdicts: supported, partly, not supported, secondhand, couldn't read
+- Quotes are copied from the page, never written by the model
 
 ## Why I built it
 
@@ -88,6 +101,39 @@ npm run eval -- http://localhost:8787  # or against the live site
 
 See [DECISIONS.md](DECISIONS.md) for why it's built this way and the bugs the test set caught.
 
----
+## FAQ
 
-Built by [Abdullah Malik](https://abdullahmalik.work) · [LinkedIn](https://www.linkedin.com/in/abdullahmalik7) · MIT licence
+**What is Source Check?**  
+Source Check is an AI citation checker built by Abdullah Malik at Fluxwright. You paste a claim and the link an AI cited for it, and it tells you whether the page actually supports the claim: supported, partly, not supported, secondhand, or couldn't read. It runs on Cloudflare Workers with Llama 3.3 70B on Workers AI.
+
+**How do I check if a source supports a claim?**  
+Paste the claim exactly as the AI wrote it and the URL it cited. Source Check fetches the page (HTML or PDF), looks up every number from the claim on the page in code, picks the 8 sentences most likely to matter, and shows you the exact sentence it relied on, with a link that opens the page at that sentence.
+
+**Why do AI tools cite sources that don't say what they claim?**  
+The link is often real and on topic, but the page has a different number, a different year, or repeats a figure from someone else without linking it. Of 7 cited statistics in one AI-written plan, 3 didn't hold up when checked by hand. That is the hard case: the citation isn't fake, it just doesn't say what the AI says it says.
+
+**Can the AI invent a quote or a "supported" verdict?**  
+No. The model only points at numbered passages; quotes are copied from the page, never written by the model. A number from the claim that isn't on the page can never be "supported", and "supported" with no passage behind it is downgraded to "partly". Those rules are in code.
+
+**How accurate is this LLM fact-checking tool?**  
+On 12 test cases (7 real cited claims plus 5 versions with one number, year or source changed) its verdicts agreed with a manual check 12 of 12 times. That is a small test, not a benchmark, and pages change over time.
+
+**Does it tell me whether a claim is true?**  
+No. It checks whether a source says something, not whether the source is right. Sites that block automated reading or sit behind a paywall get "couldn't read" instead of a guess.
+
+**Is it free and open source?**  
+Yes. It is free to use within a daily cap, and the code is MIT-licensed on GitHub. Checked links are logged by hostname and verdict only.
+
+## More AI builds
+
+- [Grounded](https://supportbot.abdullahmalik.work): RAG support bot with sources that says "I don't know", with an 80-question eval
+- [Break My Agent](https://breakmyagent.abdullahmalik.work): prompt injection demo: an AI support agent with a real refund tool, rules in the prompt vs rules in code
+- [Recount](https://invoices.abdullahmalik.work): AI invoice reader: invoice photo to checked JSON
+
+## Built by
+
+[Abdullah Malik](https://abdullahmalik.work) · [Fluxwright](https://www.fluxwright.co) · [GitHub](https://github.com/MalikAbdullahhh) · [LinkedIn](https://www.linkedin.com/in/abdullahmalik7/)
+
+## License
+
+MIT

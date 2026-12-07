@@ -1,0 +1,50 @@
+# Source Check
+
+> An AI citation checker: paste a claim and the link an AI cited for it, and see whether the page actually supports the claim.
+
+Source Check is an AI citation checker built by Abdullah Malik at Fluxwright. It fetches the cited page (HTML or PDF), looks up every number from the claim on the page in code, selects the 8 most relevant sentences, and asks Llama 3.3 70B to point at the passages that support the claim. Guard rails in code: a number missing from the page can never be "supported"; quotes are copied from the page, never written by the model. If the page credits an outside source and links it, Source Check follows that link and checks again (one hop).
+
+Verdicts: supported, partly, not supported, secondhand (the page repeats someone else's figure and doesn't link it), couldn't read.
+
+Evaluation: 12 cases (7 real AI-cited statistics from a 2 Dec 2026 document, 3 of which did not hold up on a manual check, plus 5 held-out versions with one number, year or source changed). Source Check agreed with the manual verdict on 12 of 12. Small test, not a benchmark.
+
+Stack: Cloudflare Workers, Workers AI (Llama 3.3 70B, toMarkdown), D1 (hostname and verdict only), Workers rate-limit binding. MIT licence.
+
+## Pages
+
+- [Source Check](https://sourcecheck.abdullahmalik.work/): the checker, test results, how it works, FAQ
+- [Source code on GitHub](https://github.com/MalikAbdullahhh/source-check): code, tests and results (MIT)
+
+## FAQ
+
+### What is Source Check?
+Source Check is an AI citation checker built by Abdullah Malik at Fluxwright. You paste a claim and the link an AI cited for it, and it tells you whether the page actually supports the claim: supported, partly, not supported, secondhand, or couldn't read. It runs on Cloudflare Workers with Llama 3.3 70B on Workers AI.
+
+### How do I check if a source supports a claim?
+Paste the claim exactly as the AI wrote it and the URL it cited. Source Check fetches the page (HTML or PDF), looks up every number from the claim on the page in code, picks the 8 sentences most likely to matter, and shows you the exact sentence it relied on, with a link that opens the page at that sentence.
+
+### Why do AI tools cite sources that don't say what they claim?
+The link is often real and on topic, but the page has a different number, a different year, or repeats a figure from someone else without linking it. Of 7 cited statistics in one AI-written plan, 3 didn't hold up when checked by hand. That is the hard case: the citation isn't fake, it just doesn't say what the AI says it says.
+
+### Can the AI invent a quote or a "supported" verdict?
+No. The model only points at numbered passages; quotes are copied from the page, never written by the model. A number from the claim that isn't on the page can never be "supported", and "supported" with no passage behind it is downgraded to "partly". Those rules are in code.
+
+### How accurate is this LLM fact-checking tool?
+On 12 test cases (7 real cited claims plus 5 versions with one number, year or source changed) its verdicts agreed with a manual check 12 of 12 times. That is a small test, not a benchmark, and pages change over time.
+
+### Does it tell me whether a claim is true?
+No. It checks whether a source says something, not whether the source is right. Sites that block automated reading or sit behind a paywall get "couldn't read" instead of a guess.
+
+### Is it free and open source?
+Yes. It is free to use within a daily cap, and the code is MIT-licensed on GitHub. Checked links are logged by hostname and verdict only.
+
+## More AI builds by the same author
+
+- [Grounded](https://supportbot.abdullahmalik.work): RAG support bot with sources that says "I don't know", with an 80-question eval
+- [Break My Agent](https://breakmyagent.abdullahmalik.work): prompt injection demo: an AI support agent with a real refund tool, rules in the prompt vs rules in code
+- [Recount](https://invoices.abdullahmalik.work): AI invoice reader: invoice photo to checked JSON
+
+## About
+
+- Built by [Abdullah Malik](https://abdullahmalik.work), full-stack and AI developer ([GitHub](https://github.com/MalikAbdullahhh), [LinkedIn](https://www.linkedin.com/in/abdullahmalik7/))
+- At [Fluxwright](https://www.fluxwright.co), a digital studio for AI agents, automation, websites, web apps and product design
